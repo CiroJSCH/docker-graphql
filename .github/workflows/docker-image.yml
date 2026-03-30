@@ -23,8 +23,14 @@ jobs:
         DOCKER_USER: ${{ secrets.DOCKER_USER }}
         DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
       run: |
-        echo "Iniciando Login"
         docker login -u $DOCKER_USER -p $DOCKER_PASSWORD
-        echo "Fin del login"
+
+    - name: Construir la imagen de Docker
+      run: |
+        docker build -t cschapert/docker-graphql:0.0.2 .
+
+    - name: Push de la imagen de Docker
+      run: |
+        docker push cschapert/docker-graphql:0.0.2 .
 
   
