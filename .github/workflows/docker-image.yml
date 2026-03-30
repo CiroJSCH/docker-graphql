@@ -31,6 +31,6 @@ jobs:
 
     - name: Push de la imagen de Docker
       run: |
-        docker push cschapert/docker-graphql:0.0.2 .
+        docker push cschapert/docker-graphql:0.0.2
 
   
